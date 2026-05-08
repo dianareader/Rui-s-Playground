@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f9c8d9;--pink-dark:#e8a0bb;--pink-deep:#c96b93;
+  --blue:#b8d8f8;--blue-dark:#7fb5ea;--blue-deep:#4a8fd4;
+  --lav:#d8c8f0;--mint:#c8eede;--peach:#fde0c8;
+  --text:#5a3a4a;--muted:#9a7a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--text);}
+body{background:linear-gradient(135deg,#ffe8f0,#e8f0ff 50%,#f0ffe8);}
+.page{display:none;position:fixed;inset:0;z-index:1;overflow-y:auto;}
+.rbg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.rbg svg{position:absolute;opacity:.2;animation:fl 6s ease-in-out infinite;}
+.rbg svg:nth-child(1){left:5%;top:10%;width:110px;animation-delay:0s}
+.rbg svg:nth-child(2){right:7%;top:18%;width:85px;animation-delay:1.5s}
+.rbg svg:nth-child(3){left:14%;bottom:12%;width:95px;animation-delay:3s}
+.rbg svg:nth-child(4){right:11%;bottom:18%;width:75px;animation-delay:4.5s}
+.rbg svg:nth-child(5){left:44%;top:4%;width:65px;animation-delay:2s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.petal{position:fixed;width:9px;height:13px;border-radius:50% 50% 50% 0;opacity:.45;animation:fall linear infinite;pointer-events:none;z-index:0;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:.45}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:22px;padding:2rem 1.8rem;box-shadow:0 10px 40px rgba(200,100,150,.14);border:2px solid rgba(249,200,217,.5);position:relative;z-index:1;}
+.card-blue{border-color:rgba(184,216,248,.6);}
+.card-lav{border-color:rgba(216,200,240,.5);}
+.btn{border:none;border-radius:50px;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:700;transition:all .2s;}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:scale(.97);}
+.btn-pink{background:linear-gradient(135deg,var(--pink-dark),var(--pink-deep));color:#fff;box-shadow:0 4px 16px rgba(200,100,150,.3);}
+.btn-lav{background:linear-gradient(135deg,var(--lav),#9b7fd4);color:#fff;}
+.btn-teal{background:linear-gradient(135deg,var(--mint),#5dbfa0);color:#1a5a40;}
+.btn-red{background:linear-gradient(135deg,#f0c8c8,#e87070);color:#7a2020;}
+.btn-ghost{background:rgba(184,216,248,.3);color:var(--blue-deep);border:1.5px solid rgba(184,216,248,.5);}
+.btn-lg{padding:.9rem 2rem;font-size:1.05rem;width:100%;margin-top:.5rem;display:block;text-align:center;}
+.btn-md{padding:.65rem 1.4rem;font-size:.88rem;}
+.btn-sm{padding:.3rem .7rem;font-size:.76rem;border-radius:50px;}
+.inp{width:100%;padding:.8rem 1.1rem;border-radius:50px;border:2px solid var(--pink);background:rgba(255,248,245,.85);font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);outline:none;transition:border-color .2s;}
+.inp:focus{border-color:var(--pink-dark);box-shadow:0 0 0 4px rgba(232,160,187,.16);}
+.inp-sq{border-radius:12px;}
+.pill{display:inline-flex;align-items:center;border-radius:50px;padding:.22rem .85rem;font-weight:700;font-size:.83rem;}
+.pill-pink{background:linear-gradient(135deg,var(--pink),var(--lav));color:var(--pink-deep);}
+.pill-blue{background:linear-gradient(135deg,var(--blue),var(--lav));color:var(--blue-deep);}
+.pill-lav{background:linear-gradient(135deg,var(--lav),#c4b0e8);color:#7b5ab8;}
+.pill-gold{background:linear-gradient(135deg,#fad264,#e8a020);color:#fff;}
+.p-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.9rem 1.2rem;margin-bottom:1rem;}
+.q-card{border-radius:18px;padding:1.1rem 1.4rem;margin-bottom:1rem;text-align:center;}
+.q-label{font-size:.78rem;color:var(--muted);margin-bottom:.2rem;}
+.q-text{font-family:'Quicksand',sans-serif;font-size:1.2rem;font-weight:700;color:var(--blue-deep);}
+.mode-tag{display:inline-block;background:var(--peach);border-radius:50px;padding:.16rem .72rem;font-size:.74rem;font-weight:600;color:#c07040;margin-top:.3rem;}
+.ans-card{border-radius:20px;padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.sec-title{font-family:'Quicksand',sans-serif;font-size:1rem;font-weight:700;color:#9b7fd4;margin-bottom:.85rem;}
+.tf-row{display:flex;gap:.8rem;}
+.tf-btn{flex:1;padding:.85rem;border-radius:14px;border:2px solid transparent;font-family:'Quicksand',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.tf-btn.t{background:linear-gradient(135deg,#c8f0dc,#7fd4a8);color:#2a7a50;}
+.tf-btn.f{background:linear-gradient(135deg,#f0c8c8,#e88080);color:#7a2020;}
+.tf-btn:hover{transform:scale(1.04);}
+.tf-btn.sel{border-color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.15);}
+.ch-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+.ch-btn{flex:1;min-width:88px;padding:.65rem .85rem;border-radius:12px;border:2px solid var(--pink);background:rgba(255,248,252,.8);font-family:'Quicksand',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text);}
+.ch-btn:hover{background:var(--pink);}
+.ch-btn.sel{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border-color:var(--pink-deep);}
+.sub-btn{width:100%;padding:.88rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--pink-dark),var(--pink-deep));color:#fff;font-family:'Quicksand',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 16px rgba(200,100,150,.3);margin-top:.85rem;}
+.sub-btn:hover{transform:translateY(-2px);}
+.sub-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.hist-row{display:flex;align-items:center;gap:.55rem;padding:.48rem .85rem;border-radius:10px;background:rgba(184,216,248,.18);margin-bottom:.38rem;border:1px solid rgba(184,216,248,.32);}
+.hist-q{font-weight:700;color:var(--blue-deep);font-size:.8rem;flex:1;}
+.hist-a{font-weight:600;font-size:.88rem;}
+.hist-p{font-weight:700;color:var(--pink-deep);background:rgba(249,200,217,.35);border-radius:50px;padding:.08rem .52rem;font-size:.78rem;white-space:nowrap;}
+.lb-row{display:flex;align-items:center;gap:.65rem;padding:.5rem .75rem;border-radius:12px;margin-bottom:.32rem;}
+.lb-row:nth-child(1){background:rgba(250,210,100,.22)}
+.lb-row:nth-child(2){background:rgba(200,200,210,.18)}
+.lb-row:nth-child(3){background:rgba(200,150,100,.12)}
+.lb-rank{width:25px;height:25px;border-radius:50%;background:var(--lav);color:#9b7fd4;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0;}
+.lb-name{flex:1;font-weight:600;font-size:.9rem;}
+.lb-score{font-weight:700;color:var(--pink-deep);}
+.gm-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;background:linear-gradient(135deg,rgba(216,200,240,.65),rgba(184,216,248,.65));backdrop-filter:blur(12px);border-radius:20px;padding:1.1rem 1.4rem;border:2px solid rgba(155,127,212,.28);margin-bottom:1rem;}
+.gm-title{font-family:'Quicksand',sans-serif;font-size:1.35rem;font-weight:700;color:#9b7fd4;}
+.pulse{width:8px;height:8px;border-radius:50%;background:#5dbfa0;animation:pu 1.5s ease-in-out infinite;display:inline-block;margin-right:3px;}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+.gm-sec{border-radius:20px;padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.mode-btn{padding:.42rem .95rem;border-radius:50px;border:2px solid transparent;font-family:'Quicksand',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .2s;background:rgba(216,200,240,.28);color:#9b7fd4;}
+.mode-btn.on{background:linear-gradient(135deg,#9b7fd4,#6b5aa0);color:#fff;}
+.ch-ed-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.42rem;}
+.subs-list{max-height:440px;overflow-y:auto;}
+.sub-group{background:rgba(255,248,252,.82);border-radius:16px;padding:.9rem 1.05rem;margin-bottom:.6rem;border:1.5px solid rgba(249,200,217,.42);}
+.sub-hdr{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap;margin-bottom:.6rem;}
+.sub-total{margin-left:auto;}
+.ans-row{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border-radius:10px;background:rgba(255,255,255,.6);margin-bottom:.32rem;flex-wrap:wrap;}
+.ans-row.cur{background:rgba(249,200,217,.22);border:1.5px solid rgba(249,200,217,.48);}
+.ar-q{font-size:.76rem;font-weight:700;color:var(--blue-deep);min-width:58px;}
+.ar-a{flex:1;font-weight:600;font-size:.86rem;min-width:70px;}
+.ar-t{font-size:.68rem;color:var(--muted);white-space:nowrap;}
+.scored-ok{font-size:.74rem;color:#5dbfa0;font-weight:700;white-space:nowrap;}
+.pt-row{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap;}
+.ptb{padding:.28rem .58rem;border-radius:50px;border:none;font-family:'Quicksand',sans-serif;font-weight:700;font-size:.76rem;cursor:pointer;transition:all .15s;}
+.ptb:hover{transform:scale(1.1);}
+.ptb.plus{background:linear-gradient(135deg,#c8f0dc,#5dbfa0);color:#1a5a40;}
+.ptb.minus{background:linear-gradient(135deg,#f0c8c8,#e87070);color:#7a2020;}
+.ptb.go{background:linear-gradient(135deg,var(--lav),#9b7fd4);color:#fff;}
+.cpts{width:46px;padding:.26rem .3rem;border-radius:8px;border:1.5px solid var(--pink);text-align:center;font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;background:#fff;color:var(--text);}
+.rm-btn{background:none;border:none;cursor:pointer;color:#e87070;font-size:.76rem;font-weight:700;padding:.1rem .32rem;border-radius:6px;}
+.rm-btn:hover{background:rgba(232,112,112,.14);}
+.toast{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--pink-dark),var(--pink-deep));color:#fff;padding:.65rem 1.7rem;border-radius:50px;font-weight:700;font-size:.9rem;box-shadow:0 5px 22px rgba(200,100,150,.4);transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:9999;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+/* setup screen */
+.setup-label{font-size:.85rem;font-weight:700;color:#9b7fd4;margin-bottom:.4rem;display:block;}
+.setup-note{font-size:.78rem;color:var(--muted);margin-top:.3rem;}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--pink-dark);border-radius:3px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- rabbits -->
+<div class="rbg">
+  <svg viewBox="0 0 100 120"><ellipse cx="50" cy="80" rx="26" ry="28" fill="#f9c8d9"/><ellipse cx="50" cy="80" rx="18" ry="20" fill="#fde0ec"/><ellipse cx="38" cy="100" rx="8" ry="5" fill="#f9c8d9"/><ellipse cx="62" cy="100" rx="8" ry="5" fill="#f9c8d9"/><ellipse cx="50" cy="52" rx="18" ry="20" fill="#f9c8d9"/><ellipse cx="50" cy="52" rx="12" ry="13" fill="#fde0ec"/><ellipse cx="38" cy="20" rx="7" ry="18" fill="#f9c8d9"/><ellipse cx="62" cy="20" rx="7" ry="18" fill="#f9c8d9"/><ellipse cx="38" cy="18" rx="4" ry="13" fill="#f4a0c0"/><ellipse cx="62" cy="18" rx="4" ry="13" fill="#f4a0c0"/><circle cx="44" cy="50" r="3" fill="#c96b93"/><circle cx="56" cy="50" r="3" fill="#c96b93"/><ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#f4a0c0"/><line x1="40" y1="58" x2="28" y2="55" stroke="#c96b93" stroke-width="1.2"/><line x1="40" y1="60" x2="27" y2="60" stroke="#c96b93" stroke-width="1.2"/><line x1="60" y1="58" x2="72" y2="55" stroke="#c96b93" stroke-width="1.2"/><line x1="60" y1="60" x2="73" y2="60" stroke="#c96b93" stroke-width="1.2"/></svg>
+  <svg viewBox="0 0 100 120"><ellipse cx="50" cy="80" rx="26" ry="28" fill="#b8d8f8"/><ellipse cx="50" cy="80" rx="18" ry="20" fill="#deeeff"/><ellipse cx="38" cy="100" rx="8" ry="5" fill="#b8d8f8"/><ellipse cx="62" cy="100" rx="8" ry="5" fill="#b8d8f8"/><ellipse cx="50" cy="52" rx="18" ry="20" fill="#b8d8f8"/><ellipse cx="50" cy="52" rx="12" ry="13" fill="#deeeff"/><ellipse cx="38" cy="20" rx="7" ry="18" fill="#b8d8f8"/><ellipse cx="62" cy="20" rx="7" ry="18" fill="#b8d8f8"/><ellipse cx="38" cy="18" rx="4" ry="13" fill="#7fb5ea"/><ellipse cx="62" cy="18" rx="4" ry="13" fill="#7fb5ea"/><circle cx="44" cy="50" r="3" fill="#4a8fd4"/><circle cx="56" cy="50" r="3" fill="#4a8fd4"/><ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#7fb5ea"/><line x1="40" y1="58" x2="28" y2="55" stroke="#4a8fd4" stroke-width="1.2"/><line x1="40" y1="60" x2="27" y2="60" stroke="#4a8fd4" stroke-width="1.2"/><line x1="60" y1="58" x2="72" y2="55" stroke="#4a8fd4" stroke-width="1.2"/><line x1="60" y1="60" x2="73" y2="60" stroke="#4a8fd4" stroke-width="1.2"/></svg>
+  <svg viewBox="0 0 100 120"><ellipse cx="50" cy="80" rx="26" ry="28" fill="#d8c8f0"/><ellipse cx="50" cy="80" rx="18" ry="20" fill="#ece4f8"/><ellipse cx="38" cy="100" rx="8" ry="5" fill="#d8c8f0"/><ellipse cx="62" cy="100" rx="8" ry="5" fill="#d8c8f0"/><ellipse cx="50" cy="52" rx="18" ry="20" fill="#d8c8f0"/><ellipse cx="50" cy="52" rx="12" ry="13" fill="#ece4f8"/><ellipse cx="38" cy="20" rx="7" ry="18" fill="#d8c8f0"/><ellipse cx="62" cy="20" rx="7" ry="18" fill="#d8c8f0"/><ellipse cx="38" cy="18" rx="4" ry="13" fill="#9b7fd4"/><ellipse cx="62" cy="18" rx="4" ry="13" fill="#9b7fd4"/><circle cx="44" cy="50" r="3" fill="#6b5aa0"/><circle cx="56" cy="50" r="3" fill="#6b5aa0"/><ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#9b7fd4"/><line x1="40" y1="58" x2="28" y2="55" stroke="#6b5aa0" stroke-width="1.2"/><line x1="40" y1="60" x2="27" y2="60" stroke="#6b5aa0" stroke-width="1.2"/><line x1="60" y1="58" x2="72" y2="55" stroke="#6b5aa0" stroke-width="1.2"/><line x1="60" y1="60" x2="73" y2="60" stroke="#6b5aa0" stroke-width="1.2"/></svg>
+  <svg viewBox="0 0 100 120"><ellipse cx="50" cy="80" rx="26" ry="28" fill="#c8eede"/><ellipse cx="50" cy="80" rx="18" ry="20" fill="#e4f8ef"/><ellipse cx="38" cy="100" rx="8" ry="5" fill="#c8eede"/><ellipse cx="62" cy="100" rx="8" ry="5" fill="#c8eede"/><ellipse cx="50" cy="52" rx="18" ry="20" fill="#c8eede"/><ellipse cx="50" cy="52" rx="12" ry="13" fill="#e4f8ef"/><ellipse cx="38" cy="20" rx="7" ry="18" fill="#c8eede"/><ellipse cx="62" cy="20" rx="7" ry="18" fill="#c8eede"/><ellipse cx="38" cy="18" rx="4" ry="13" fill="#5dbfa0"/><ellipse cx="62" cy="18" rx="4" ry="13" fill="#5dbfa0"/><circle cx="44" cy="50" r="3" fill="#2a7a50"/><circle cx="56" cy="50" r="3" fill="#2a7a50"/><ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#5dbfa0"/><line x1="40" y1="58" x2="28" y2="55" stroke="#2a7a50" stroke-width="1.2"/><line x1="40" y1="60" x2="27" y2="60" stroke="#2a7a50" stroke-width="1.2"/><line x1="60" y1="58" x2="72" y2="55" stroke="#2a7a50" stroke-width="1.2"/><line x1="60" y1="60" x2="73" y2="60" stroke="#2a7a50" stroke-width="1.2"/></svg>
+  <svg viewBox="0 0 100 120"><ellipse cx="50" cy="80" rx="26" ry="28" fill="#fde0c8"/><ellipse cx="50" cy="80" rx="18" ry="20" fill="#fff0e4"/><ellipse cx="38" cy="100" rx="8" ry="5" fill="#fde0c8"/><ellipse cx="62" cy="100" rx="8" ry="5" fill="#fde0c8"/><ellipse cx="50" cy="52" rx="18" ry="20" fill="#fde0c8"/><ellipse cx="50" cy="52" rx="12" ry="13" fill="#fff0e4"/><ellipse cx="38" cy="20" rx="7" ry="18" fill="#fde0c8"/><ellipse cx="62" cy="20" rx="7" ry="18" fill="#fde0c8"/><ellipse cx="38" cy="18" rx="4" ry="13" fill="#e8a060"/><ellipse cx="62" cy="18" rx="4" ry="13" fill="#e8a060"/><circle cx="44" cy="50" r="3" fill="#c07040"/><circle cx="56" cy="50" r="3" fill="#c07040"/><ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#e8a060"/><line x1="40" y1="58" x2="28" y2="55" stroke="#c07040" stroke-width="1.2"/><line x1="40" y1="60" x2="27" y2="60" stroke="#c07040" stroke-width="1.2"/><line x1="60" y1="58" x2="72" y2="55" stroke="#c07040" stroke-width="1.2"/><line x1="60" y1="60" x2="73" y2="60" stroke="#c07040" stroke-width="1.2"/></svg>
+</div>
+<div id="petals"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ══ FIREBASE SETUP ══ -->
+<div id="pg-setup" class="page" style="min-height:100vh;padding:2rem;">
+  <div style="display:flex;min-height:100vh;align-items:center;justify-content:center;">
+    <div class="card" style="max-width:480px;width:100%;">
+      <div style="font-size:2rem;margin-bottom:.5rem;text-align:center;">🔥</div>
+      <h2 style="font-family:'Quicksand',sans-serif;font-size:1.4rem;font-weight:700;color:#9b7fd4;text-align:center;margin-bottom:.3rem;">Firebase Setup</h2>
+      <p style="color:var(--muted);font-size:.85rem;text-align:center;margin-bottom:1.2rem;">One-time setup — paste your Firebase config below</p>
+
+      <label class="setup-label">Firebase API Key</label>
+      <input class="inp inp-sq" id="fb-apikey" placeholder="AIzaSy..." style="margin-bottom:.7rem;border-radius:10px;"/>
+
+      <label class="setup-label">Firebase Project ID</label>
+      <input class="inp inp-sq" id="fb-projectid" placeholder="my-project-123" style="margin-bottom:.7rem;border-radius:10px;"/>
+
+      <label class="setup-label">Firebase Database URL</label>
+      <input class="inp inp-sq" id="fb-dburl" placeholder="https://my-project-123-default-rtdb.firebaseio.com" style="margin-bottom:.7rem;border-radius:10px;"/>
+
+      <label class="setup-label">Game Master PIN</label>
+      <input class="inp inp-sq" id="fb-pin" placeholder="e.g. 1234" style="margin-bottom:.9rem;border-radius:10px;"/>
+
+      <button class="btn btn-lav btn-lg" onclick="saveSetup()">🌸 Save & Start</button>
+
+      <div style="margin-top:1.2rem;background:rgba(216,200,240,.2);border-radius:14px;padding:1rem;">
+        <div style="font-weight:700;font-size:.82rem;color:#9b7fd4;margin-bottom:.5rem;">📖 How to get your Firebase config (free, 2 min):</div>
+        <ol style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;line-height:1.8;">
+          <li>Go to <strong>console.firebase.google.com</strong></li>
+          <li>Click <strong>Add project</strong> → name it anything → Continue</li>
+          <li>Click <strong>Realtime Database</strong> → Create database → Start in <strong>test mode</strong></li>
+          <li>Click ⚙️ Project Settings → scroll to <strong>Your apps</strong> → click <strong>&lt;/&gt;</strong></li>
+          <li>Copy <code>apiKey</code>, <code>projectId</code>, and <code>databaseURL</code> from the config shown</li>
+          <li>Paste them above and click Save & Start!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ START ══ -->
+<div id="pg-start" class="page" style="min-height:100vh;padding:2rem;">
+  <div style="display:flex;min-height:100vh;align-items:center;justify-content:center;">
+    <div class="card" style="max-width:400px;width:100%;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:.4rem;">🌸</div>
+      <h2 style="font-family:'Quicksand',sans-serif;font-size:2rem;font-weight:700;color:var(--pink-deep);">Answer Sheet</h2>
+      <p style="color:var(--muted);margin:.35rem 0 1.4rem;">A cute quiz game for everyone 🐰</p>
+      <div style="letter-spacing:10px;font-size:1.2rem;margin-bottom:1.2rem;">✿ ❀ ✿</div>
+      <button class="btn btn-pink btn-lg" onclick="goTo('pg-name')">🌷 Start Playing</button>
+      <button class="btn btn-lav btn-lg" onclick="goTo('pg-pin')" style="margin-top:.6rem;">🔐 Game Master</button>
+      <button class="btn btn-ghost btn-lg" onclick="goTo('pg-setup')" style="margin-top:.6rem;font-size:.82rem;">⚙️ Change Firebase Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAME ══ -->
+<div id="pg-name" class="page">
+  <div style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:2rem;">
+    <div class="card" style="max-width:380px;width:100%;text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:.3rem;">🐰</div>
+      <h2 style="font-family:'Quicksand',sans-serif;font-size:1.5rem;font-weight:700;color:var(--pink-deep);margin-bottom:.4rem;">What's your name?</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:.9rem;">Enter your name to join the game!</p>
+      <input class="inp" id="name-inp" type="text" placeholder="Your cute name... ✨" maxlength="30" style="margin-bottom:.5rem;" onkeydown="if(event.key==='Enter')joinGame()"/>
+      <button class="btn btn-pink btn-lg" onclick="joinGame()">🌸 Join Game</button>
+      <button class="btn btn-ghost btn-lg" onclick="goTo('pg-start')" style="margin-top:.5rem;">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PIN ══ -->
+<div id="pg-pin" class="page">
+  <div style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:2rem;">
+    <div class="card" style="max-width:380px;width:100%;text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:.3rem;">🔐</div>
+      <h2 style="font-family:'Quicksand',sans-serif;font-size:1.5rem;font-weight:700;color:#9b7fd4;margin-bottom:.4rem;">Game Master</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:.9rem;">Enter the Game Master PIN</p>
+      <input class="inp" id="pin-inp" type="password" placeholder="Enter PIN ✨" maxlength="20" style="margin-bottom:.5rem;" onkeydown="if(event.key==='Enter')checkPin()"/>
+      <button class="btn btn-lav btn-lg" onclick="checkPin()">🌸 Enter</button>
+      <button class="btn btn-ghost btn-lg" onclick="goTo('pg-start')" style="margin-top:.5rem;">← Back</button>
+      <p id="pin-err" style="color:#e87070;font-size:.84rem;margin-top:.55rem;display:none;">Wrong PIN! Try again 🐰</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PLAYER ══ -->
+<div id="pg-player" class="page">
+  <div style="max-width:660px;margin:0 auto;padding:1.2rem;">
+    <div class="card p-hdr" style="margin-bottom:1rem;">
+      <div><div style="font-size:.7rem;color:var(--muted);">Playing as</div><span class="pill pill-pink" id="p-name-badge">—</span></div>
+      <div><div style="font-size:.7rem;color:var(--muted);">Score</div><span class="pill pill-blue" id="p-score-badge">0 pts</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('pg-start')">← Exit</button>
+    </div>
+    <div class="card card-blue q-card" style="margin-bottom:1rem;">
+      <div class="q-label">✨ Current Question</div>
+      <div class="q-text" id="p-question">Waiting for question...</div>
+      <span class="mode-tag" id="p-mode-tag">Type Answer</span>
+    </div>
+    <div class="card ans-card" style="margin-bottom:1rem;">
+      <div class="sec-title" style="color:var(--pink-deep);">🌸 Your Answer</div>
+      <div id="p-ans-area"></div>
+      <button class="sub-btn" id="p-sub-btn" onclick="submitAnswer()">✿ Submit Answer</button>
+    </div>
+    <div class="card card-blue" style="padding:1.2rem 1.4rem;margin-bottom:1rem;">
+      <div class="sec-title" style="color:var(--blue-deep);">📋 Your Answer History</div>
+      <div id="p-history"><p style="color:var(--muted);font-size:.88rem;">No answers yet 🌷</p></div>
+    </div>
+    <div class="card card-lav" style="padding:1.2rem 1.4rem;margin-bottom:1.5rem;">
+      <div class="sec-title" style="text-align:center;">🏆 Leaderboard</div>
+      <div id="p-lb"><p style="color:var(--muted);font-size:.88rem;text-align:center;">No scores yet 🐰</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GAME MASTER ══ -->
+<div id="pg-gm" class="page">
+  <div style="max-width:880px;margin:0 auto;padding:1.2rem;">
+    <div class="gm-hdr">
+      <div>
+        <div class="gm-title">🌸 Game Master Panel</div>
+        <div style="font-size:.76rem;color:#9b7fd4;margin-top:.18rem;"><span class="pulse"></span>Live — Firebase Realtime</div>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center;">
+        <span class="pill pill-lav">🔐 GM</span>
+        <button class="btn btn-red btn-sm" onclick="goTo('pg-start')">Exit</button>
+      </div>
+    </div>
+    <div class="card gm-sec card-lav" style="margin-bottom:1rem;">
+      <div class="sec-title">📝 Current Question</div>
+      <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;">
+        <input class="inp inp-sq" id="gm-q-inp" placeholder="Enter question or number..." style="flex:1;margin:0;"/>
+        <button class="btn btn-teal btn-md" onclick="gmSaveQ()">💾 Save</button>
+        <button class="btn btn-lav btn-md" onclick="gmNextQ()">➕ Next</button>
+      </div>
+    </div>
+    <div class="card gm-sec card-lav" style="margin-bottom:1rem;">
+      <div class="sec-title">🎯 Answer Mode</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;" id="mode-row">
+        <button class="mode-btn on" data-mode="type"   onclick="gmSetMode('type')">✏️ Type Answer</button>
+        <button class="mode-btn"    data-mode="tf"     onclick="gmSetMode('tf')">✅ True / False</button>
+        <button class="mode-btn"    data-mode="choice" onclick="gmSetMode('choice')">🔤 Multiple Choice</button>
+      </div>
+      <div id="ch-editor" class="hidden" style="margin-top:.9rem;">
+        <div style="font-size:.82rem;font-weight:700;color:#9b7fd4;margin-bottom:.45rem;">Choices</div>
+        <div id="ch-list"></div>
+        <button class="btn btn-teal btn-sm" style="margin-top:.55rem;" onclick="gmAddChoice()">＋ Add Choice</button>
+        <button class="btn btn-lav btn-sm" style="margin-top:.55rem;margin-left:.4rem;" onclick="gmSaveChoices()">💾 Save Choices</button>
+      </div>
+    </div>
+    <div class="card gm-sec" style="margin-bottom:1rem;">
+      <div class="sec-title">📋 Answer Sheet <span style="font-weight:400;font-size:.73rem;color:var(--muted);">— first to answer shown first</span></div>
+      <div class="subs-list" id="gm-subs"><p style="color:var(--muted);font-size:.88rem;">Waiting for submissions... 🌸</p></div>
+      <button class="btn btn-red btn-md" style="margin-top:.9rem;" onclick="gmReset()">🔄 Reset All</button>
+    </div>
+    <div class="card card-lav" style="padding:1.2rem 1.4rem;margin-bottom:1.5rem;">
+      <div class="sec-title" style="text-align:center;">🏆 Leaderboard</div>
+      <div id="gm-lb"><p style="color:var(--muted);font-size:.88rem;text-align:center;">No scores yet 🐰</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, onValue, set, update, remove, get }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+// ── PETALS ──
+(function(){
+  const cols=['#f9c8d9','#b8d8f8','#d8c8f0','#c8eede','#fde0c8'];
+  const box=document.getElementById('petals');
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div');p.className='petal';
+    p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*10}s;width:${6+Math.random()*7}px;height:${9+Math.random()*9}px;`;
+    box.appendChild(p);
+  }
+})();
+
+// ── TOAST ──
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ── NAVIGATION ──
+const PAGES=['pg-setup','pg-start','pg-name','pg-pin','pg-player','pg-gm'];
+function goTo(id){
+  PAGES.forEach(p=>{ document.getElementById(p).style.display='none'; });
+  document.getElementById(id).style.display='block';
+  document.getElementById(id).scrollTop=0;
+}
+window.goTo=goTo;
+
+// ── SETTINGS ──
+let CFG=null;
+let GM_PIN='1234';
+
+function loadCfg(){
+  try{ const s=localStorage.getItem('as_cfg'); if(s) return JSON.parse(s); }catch(e){}
+  return null;
+}
+function saveCfg(c){ localStorage.setItem('as_cfg',JSON.stringify(c)); }
+
+window.saveSetup=function(){
+  const apiKey=document.getElementById('fb-apikey').value.trim();
+  const projectId=document.getElementById('fb-projectid').value.trim();
+  const databaseURL=document.getElementById('fb-dburl').value.trim();
+  const pin=document.getElementById('fb-pin').value.trim();
+  if(!apiKey||!projectId||!databaseURL){ toast('Please fill all Firebase fields! 🌸'); return; }
+  CFG={ apiKey, projectId, databaseURL, authDomain:`${projectId}.firebaseapp.com`, pin:pin||'1234' };
+  saveCfg(CFG);
+  toast('Saved! Starting... 🌸');
+  setTimeout(()=>initFirebase(CFG),400);
+};
+
+// ── FIREBASE ──
+let db=null;
+let S={ question:'', mode:'type', choices:['A','B','C','D'], submissions:{}, scores:{}, players:[] };
+let me=null;
+let selAns=null;
+let gmChoices=[];
+let unsubscribe=null;
+
+function initFirebase(cfg){
+  GM_PIN = cfg.pin || '1234';
+  try{
+    const app=initializeApp(cfg, cfg.projectId); // named app avoids duplicate
+    db=getDatabase(app);
+  }catch(e){
+    // already initialized — get existing
+    try{
+      const {getApp}=window._fbApps||{};
+      if(getApp) db=getDatabase(getApp(cfg.projectId));
+    }catch(_){}
+  }
+  if(!db){ toast('Firebase init failed. Check your config.'); return; }
+
+  // listen to whole game state
+  const gameRef=ref(db,'game');
+  onValue(gameRef, snap=>{
+    const data=snap.val();
+    if(data){
+      S.question   = data.question   || '';
+      S.mode       = data.mode       || 'type';
+      S.choices    = data.choices    || ['A','B','C','D'];
+      S.submissions= data.submissions|| {};
+      S.scores     = data.scores     || {};
+      S.players    = data.players    || [];
+    } else {
+      S={ question:'', mode:'type', choices:['A','B','C','D'], submissions:{}, scores:{}, players:[] };
+    }
+    const active=getActivePage();
+    if(active==='pg-player') renderPlayer();
+    else if(active==='pg-gm') renderGM();
+  });
+
+  goTo('pg-start');
+}
+
+function getActivePage(){
+  return PAGES.find(id=>document.getElementById(id).style.display==='block');
+}
+
+function dbSet(path, val){
+  if(!db){ toast('Not connected to Firebase 🌸'); return; }
+  return set(ref(db, path), val);
+}
+function dbUpdate(path, val){
+  if(!db){ toast('Not connected to Firebase 🌸'); return; }
+  return update(ref(db, path), val);
+}
+function dbRemove(path){
+  if(!db) return;
+  return remove(ref(db, path));
+}
+
+// ── HELPERS ──
+function qk(q){ return (q||'').trim().replace(/[.#$/\[\]]/g,'_').substring(0,60)||'__q__'; }
+function fmtTime(ts){ if(!ts)return''; return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+
+// ── JOIN ──
+window.joinGame=function(){
+  const name=document.getElementById('name-inp').value.trim();
+  if(!name){ toast('Please enter your name! 🌸'); return; }
+  if(!db){ toast('Firebase not connected! Set it up first.'); return; }
+  me=name;
+  // add player to list if not present
+  const players=[...new Set([...(S.players||[]), name])];
+  const updates={};
+  updates['game/players']=players;
+  if(S.scores[name]==null) updates[`game/scores/${name}`]=0;
+  if(!S.submissions[name]) updates[`game/submissions/${name}`]={};
+  dbUpdate('/', updates);
+  goTo('pg-player');
+};
+
+// ── PIN ──
+window.checkPin=function(){
+  document.getElementById('pin-err').style.display='none';
+  if(document.getElementById('pin-inp').value===GM_PIN){
+    document.getElementById('pin-inp').value='';
+    goTo('pg-gm'); renderGM();
+  } else {
+    document.getElementById('pin-err').style.display='block';
+  }
+};
+
+// ── PLAYER RENDER ──
+function renderPlayer(){
+  if(!me)return;
+  const q=S.question||'';
+  const key=qk(q);
+  const sub=S.submissions[me]?.[key];
+
+  document.getElementById('p-name-badge').textContent=me;
+  document.getElementById('p-score-badge').textContent=(S.scores[me]||0)+' pts';
+  document.getElementById('p-question').textContent=q||'Waiting for question...';
+  const mLabel={type:'✏️ Type Answer',tf:'✅ True / False',choice:'🔤 Multiple Choice'};
+  document.getElementById('p-mode-tag').textContent=mLabel[S.mode]||'Type Answer';
+
+  const area=document.getElementById('p-ans-area');
+  const btn=document.getElementById('p-sub-btn');
+
+  if(!q){
+    area.innerHTML='<p style="color:var(--muted);font-size:.88rem;text-align:center;padding:.5rem 0;">Waiting for the Game Master 🌸</p>';
+    btn.disabled=true; btn.textContent='✿ Submit Answer'; selAns=null;
+  } else if(sub){
+    area.innerHTML=`<div style="text-align:center;padding:.85rem;background:rgba(200,238,222,.35);border-radius:12px;">
+      <div style="font-size:1.3rem;">✅</div>
+      <div style="font-weight:700;color:#2a7a50;margin-top:.18rem;">Submitted!</div>
+      <div style="color:var(--muted);font-size:.86rem;margin-top:.18rem;">Your answer: <strong>${sub.answer}</strong></div>
+      <div style="color:var(--muted);font-size:.8rem;">Waiting for scoring... 🐰</div>
+    </div>`;
+    btn.disabled=true; btn.textContent='✅ Submitted'; selAns=null;
+  } else {
+    btn.disabled=false; btn.textContent='✿ Submit Answer';
+    if(area.dataset.mode!==S.mode||area.children.length===0) buildAnswerArea(area,S.mode);
+  }
+  renderHistory(); renderLB('p-lb');
+}
+
+function buildAnswerArea(area,mode){
+  selAns=null; area.dataset.mode=mode; area.innerHTML='';
+  if(mode==='type'){
+    const ta=document.createElement('textarea');
+    ta.className='inp inp-sq';ta.id='type-ans';ta.rows=3;
+    ta.placeholder='Type your answer here... 🌸';ta.style.cssText='resize:none;border-radius:14px;';
+    area.appendChild(ta);
+  } else if(mode==='tf'){
+    const row=document.createElement('div');row.className='tf-row';
+    [['True','✅ True','t'],['False','❌ False','f']].forEach(([val,label,cls])=>{
+      const b=document.createElement('button');b.className='tf-btn '+cls;b.textContent=label;
+      b.addEventListener('click',()=>pickAns(val,b,row));
+      row.appendChild(b);
+    });
+    area.appendChild(row);
+  } else {
+    const ch=S.choices||['A','B','C','D'];
+    const row=document.createElement('div');row.className='ch-row';
+    ch.forEach(c=>{
+      const b=document.createElement('button');b.className='ch-btn';b.textContent=c;
+      b.addEventListener('click',()=>pickAns(c,b,row));
+      row.appendChild(b);
+    });
+    area.appendChild(row);
+  }
+}
+
+function pickAns(val,clickedBtn,container){
+  selAns=val;
+  container.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+  clickedBtn.classList.add('sel');
+}
+
+window.submitAnswer=function(){
+  if(!S.question){ toast('No question set yet! 🌸'); return; }
+  const key=qk(S.question);
+  let ans='';
+  if(S.mode==='type'){
+    ans=(document.getElementById('type-ans')?.value||'').trim();
+    if(!ans){ toast('Please type your answer! 🌸'); return; }
+  } else {
+    if(!selAns){ toast('Please select an answer! 🌸'); return; }
+    ans=selAns;
+  }
+  if(S.submissions[me]?.[key]){ toast('Already submitted! 🌸'); return; }
+  // order
+  let order=0;
+  for(const p of Object.keys(S.submissions||{})){
+    if(S.submissions[p][key]) order++;
+  }
+  dbSet(`game/submissions/${me}/${key}`,{
+    answer:ans, timestamp:Date.now(), scored:false, points:0, order:order+1
+  });
+  toast('Submitted! 🌸');
+};
+
+function renderHistory(){
+  const box=document.getElementById('p-history');
+  const entries=Object.entries(S.submissions[me]||{}).sort((a,b)=>a[1].timestamp-b[1].timestamp);
+  if(!entries.length){box.innerHTML='<p style="color:var(--muted);font-size:.88rem;">No answers yet 🌷</p>';return;}
+  box.innerHTML=entries.map(([k,s])=>`
+    <div class="hist-row">
+      <span class="hist-q">📌 ${k.replace(/_/g,' ').substring(0,26)}${k.length>26?'…':''}</span>
+      <span class="hist-a">${s.answer}</span>
+      <span class="hist-p">${s.scored?'+'+s.points+' pts':'⏳'}</span>
+    </div>`).join('');
+}
+
+// ── LEADERBOARD ──
+function renderLB(id){
+  const box=document.getElementById(id);
+  const all=[...new Set([...(S.players||[]),...Object.keys(S.scores||{})])];
+  if(!all.length){box.innerHTML='<p style="color:var(--muted);font-size:.88rem;text-align:center;">No players yet 🐰</p>';return;}
+  const sorted=all.map(n=>[n,S.scores[n]||0]).sort((a,b)=>b[1]-a[1]);
+  const medals=['🥇','🥈','🥉'];
+  box.innerHTML=sorted.map(([n,sc],i)=>`
+    <div class="lb-row">
+      <div class="lb-rank">${medals[i]||i+1}</div>
+      <div class="lb-name">${n}${n===me?' <span style="font-size:.7rem;color:var(--pink-deep);">(you)</span>':''}</div>
+      <div class="lb-score">${sc} pts</div>
+    </div>`).join('');
+}
+
+// ── GM ──
+window.gmSaveQ=function(){
+  const q=document.getElementById('gm-q-inp').value.trim();
+  dbSet('game/question', q);
+  toast('Question saved! 💾');
+};
+window.gmNextQ=function(){
+  const q=document.getElementById('gm-q-inp').value.trim();
+  if(q){ dbSet('game/question',q); toast('Question updated! 🌸'); }
+};
+window.gmSetMode=function(mode){
+  dbSet('game/mode',mode);
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  const ed=document.getElementById('ch-editor');
+  if(mode==='choice'){ ed.classList.remove('hidden'); gmChoices=[...(S.choices||['A','B','C','D'])]; buildChoiceEditor(); }
+  else ed.classList.add('hidden');
+};
+window.gmAddChoice=function(){
+  gmChoices.push(''); buildChoiceEditor();
+  const rows=document.querySelectorAll('#ch-list .ch-ed-row');
+  rows[rows.length-1]?.querySelector('input')?.focus();
+};
+window.gmSaveChoices=function(){
+  dbSet('game/choices',[...gmChoices]);
+  toast('Choices saved! 💾');
+};
+
+function buildChoiceEditor(){
+  const list=document.getElementById('ch-list');list.innerHTML='';
+  gmChoices.forEach((c,i)=>{
+    const row=document.createElement('div');row.className='ch-ed-row';
+    const inp=document.createElement('input');
+    inp.className='inp';inp.style.borderRadius='10px';inp.type='text';inp.value=c;inp.placeholder='Choice '+(i+1)+'...';
+    inp.addEventListener('input',()=>{ gmChoices[i]=inp.value; });
+    const del=document.createElement('button');
+    del.className='btn btn-red btn-sm';del.style.flexShrink='0';del.textContent='✕';
+    del.addEventListener('click',()=>{ gmChoices.splice(i,1); buildChoiceEditor(); });
+    row.appendChild(inp);row.appendChild(del);list.appendChild(row);
+  });
+}
+
+function renderGM(){
+  const qi=document.getElementById('gm-q-inp');
+  if(document.activeElement!==qi) qi.value=S.question||'';
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+  const ed=document.getElementById('ch-editor');
+  if(S.mode==='choice'){
+    ed.classList.remove('hidden');
+    if(!document.activeElement?.closest('#ch-list')){ gmChoices=[...(S.choices||['A','B','C','D'])];buildChoiceEditor(); }
+  } else ed.classList.add('hidden');
+
+  const curKey=qk(S.question);
+  const box=document.getElementById('gm-subs');
+  const players=S.players||[];
+  if(!players.length){ box.innerHTML='<p style="color:var(--muted);font-size:.88rem;">No players yet 🌸</p>'; renderLB('gm-lb'); return; }
+
+  const answered=players.filter(p=>S.submissions[p]?.[curKey]);
+  const waiting=players.filter(p=>!S.submissions[p]?.[curKey]);
+  answered.sort((a,b)=>(S.submissions[a][curKey].order||999)-(S.submissions[b][curKey].order||999));
+  const sorted=[...answered,...waiting];
+
+  box.innerHTML='';
+  sorted.forEach(player=>{
+    const curSub=S.submissions[player]?.[curKey];
+    const total=S.scores[player]||0;
+    const allSubs=Object.entries(S.submissions[player]||{}).sort((a,b)=>a[1].timestamp-b[1].timestamp);
+
+    const group=document.createElement('div');group.className='sub-group';
+    const hdr=document.createElement('div');hdr.className='sub-hdr';
+    hdr.innerHTML=`
+      <span class="pill pill-pink">🐰 ${player}</span>
+      ${curSub&&curSub.order===1?'<span class="pill pill-gold" style="font-size:.7rem;padding:.18rem .65rem;">🥇 First!</span>':''}
+      ${curSub?`<span style="font-size:.72rem;color:var(--muted);">#${curSub.order} to answer</span>`:'<span style="font-size:.72rem;color:var(--muted);">not answered yet</span>'}
+      <span class="pill pill-blue sub-total">Total: ${total} pts</span>`;
+    const rmBtn=document.createElement('button');rmBtn.className='rm-btn';rmBtn.textContent='✕ Remove';
+    rmBtn.addEventListener('click',()=>{
+      if(!confirm('Remove '+player+'?'))return;
+      const updates={};
+      updates[`game/submissions/${player}`]=null;
+      updates[`game/scores/${player}`]=null;
+      const pl=(S.players||[]).filter(p=>p!==player);
+      updates['game/players']=pl;
+      dbUpdate('/',updates);
+    });
+    hdr.appendChild(rmBtn);group.appendChild(hdr);
+
+    if(!allSubs.length){
+      const empty=document.createElement('div');
+      empty.style.cssText='color:var(--muted);font-size:.84rem;padding:.28rem .55rem;';
+      empty.textContent='No answers yet';group.appendChild(empty);
+    }
+
+    allSubs.forEach(([k,s])=>{
+      const isCur=(k===curKey);
+      const row=document.createElement('div');row.className='ans-row'+(isCur?' cur':'');
+      const qSpan=document.createElement('span');qSpan.className='ar-q';
+      qSpan.textContent='📌 '+(k.replace(/_/g,' ').length>20?k.replace(/_/g,' ').substring(0,20)+'…':k.replace(/_/g,' '));
+      const aSpan=document.createElement('span');aSpan.className='ar-a';aSpan.textContent=s.answer;
+      const tSpan=document.createElement('span');tSpan.className='ar-t';tSpan.textContent=fmtTime(s.timestamp);
+      row.appendChild(qSpan);row.appendChild(aSpan);
+
+      if(s.scored){
+        const ok=document.createElement('span');ok.className='scored-ok';ok.textContent='✅ +'+s.points+'pts';
+        row.appendChild(ok);
+      } else {
+        const ptRow=document.createElement('div');ptRow.className='pt-row';
+        [1,2,5].forEach(pts=>{
+          const b=document.createElement('button');b.className='ptb plus';b.textContent='+'+pts;
+          b.addEventListener('click',()=>{
+            const updates={};
+            updates[`game/submissions/${player}/${k}/scored`]=true;
+            updates[`game/submissions/${player}/${k}/points`]=pts;
+            updates[`game/scores/${player}`]=(S.scores[player]||0)+pts;
+            dbUpdate('/',updates);
+            toast('+'+pts+' pts → '+player+' 🌟');
+          });
+          ptRow.appendChild(b);
+        });
+        const cInput=document.createElement('input');
+        cInput.className='cpts';cInput.type='number';cInput.value='3';cInput.min='1';cInput.max='999';
+        const goBtn=document.createElement('button');goBtn.className='ptb go';goBtn.textContent='✓';
+        goBtn.addEventListener('click',()=>{
+          const pts=parseInt(cInput.value)||1;
+          const updates={};
+          updates[`game/submissions/${player}/${k}/scored`]=true;
+          updates[`game/submissions/${player}/${k}/points`]=pts;
+          updates[`game/scores/${player}`]=(S.scores[player]||0)+pts;
+          dbUpdate('/',updates);
+          toast('+'+pts+' pts → '+player+' 🌟');
+        });
+        const minBtn=document.createElement('button');minBtn.className='ptb minus';minBtn.textContent='-1';
+        minBtn.addEventListener('click',()=>{
+          dbSet(`game/scores/${player}`,Math.max(0,(S.scores[player]||0)-1));
+          toast('-1 pt from '+player);
+        });
+        ptRow.appendChild(cInput);ptRow.appendChild(goBtn);ptRow.appendChild(minBtn);
+        row.appendChild(ptRow);
+      }
+      row.appendChild(tSpan);group.appendChild(row);
+    });
+    box.appendChild(group);
+  });
+  renderLB('gm-lb');
+}
+
+window.gmReset=function(){
+  if(!confirm('Reset ALL scores and submissions?'))return;
+  dbSet('game',{ question:'', mode:'type', choices:['A','B','C','D'], submissions:{}, scores:{}, players:[] });
+  toast('Reset! 🔄');
+};
+
+// ── INIT ──
+window.addEventListener('load',()=>{
+  CFG=loadCfg();
+  if(CFG && CFG.apiKey && CFG.projectId && CFG.databaseURL){
+    document.getElementById('fb-apikey').value=CFG.apiKey;
+    document.getElementById('fb-projectid').value=CFG.projectId;
+    document.getElementById('fb-dburl').value=CFG.databaseURL;
+    document.getElementById('fb-pin').value=CFG.pin||'1234';
+    initFirebase(CFG);
+  } else {
+    goTo('pg-setup');
+  }
+});
+</script>
+</body>
+</html>
